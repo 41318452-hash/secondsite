@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <title>期末實作2 - 換圖功能</title>
+    <meta charset="utf-8">
+    <script>
+        function changeImg() {
+            // Mengambil elemen gambar lama
+            var oldImg = document.getElementsByTagName("img")[0];
+            var parent = oldImg.parentElement;
+
+            // Membuat elemen gambar baru
+            var newImg = document.createElement("img");
+            // PERBAIKAN: Menghapus "img/" jika file gambar berada di folder yang sama dengan html
+            newImg.setAttribute("src", "2.jpg"); 
+            newImg.setAttribute("width", "300");
+            newImg.setAttribute("height", "200");
+
+            // Memasang gambar baru dan menghapus yang lama
+            parent.appendChild(newImg);
+            parent.removeChild(oldImg);
+        }
+    </script>
+</head>
+<body>
+    
+    <div id="img-container">
+        <img src="1.jpg" width="300" height="200">
+    </div>
+    <div>
+        <input type="button" value="換圖片" onclick="changeImg()">
+    </div>
+</body>
+</html>
